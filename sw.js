@@ -1,5 +1,5 @@
 /* مسار الفايب كودينج — يشتغل من غير نت بعد أول فتحة */
-const CACHE = 'vibe-path-v1';
+const CACHE = 'vibe-path-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
@@ -19,6 +19,22 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  /* الصفحة: نحاول النت الأول عشان أي تحديث يوصلك، ولو مفيش نت نفتح النسخة المحفوظة */
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
+        return res;
+      }).catch(() =>
+        caches.match('./index.html').then(hit => hit || caches.match('./'))
+      )
+    );
+    return;
+  }
+
+  /* باقي الملفات: من الكاش، ولو مش موجودة نجيبها ونحفظها */
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(hit => {
       if (hit) return hit;
@@ -26,7 +42,7 @@ self.addEventListener('fetch', e => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
-      }).catch(() => (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
+      });
     })
   );
 });
