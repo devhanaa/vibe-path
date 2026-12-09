@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10233d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسار الفايب">
+<link rel="manifest" href="manifest.json">
+<title>مسار الفايب كودينج</title>
+<style>
+:root{
+  --navy:#10233d; --navy2:#1b3a5c; --cream:#fbf7ef; --card:#fff;
+  --gold:#c9a227; --gold2:#e3c766; --blue:#7fb3d5; --blue3:#eaf3fa;
+  --ink:#1d2b3a; --muted:#7b8794; --line:#f1ead9; --green:#3f9d7a; --rose:#c96b6b;
+  --shadow:0 2px 10px rgba(16,35,61,.06), 0 12px 30px rgba(16,35,61,.05);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:'Tajawal','Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit; cursor:pointer}
+h1,h2,h3,h4{margin:0; font-weight:700}
+.wrap{max-width:1080px; margin:0 auto; padding:0 18px 40px}
+.row{display:flex; align-items:center; gap:10px}
+.wrap-row{flex-wrap:wrap}
+.hint{color:var(--muted); font-size:12.5px}
+
+.notice{background:#0b1a2e; color:#e9e2d2; font-size:12.5px; text-align:center; padding:9px 14px}
+
+.topbar{
+  max-width:1080px; margin:18px auto 14px; background:var(--card); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{
+  width:44px; height:44px; border-radius:14px; display:grid; place-items:center;
+  background:linear-gradient(150deg,#2b6ea8,#7fb3d5); color:#fff; font-size:20px;
+  box-shadow:0 6px 14px rgba(43,110,168,.25)
+}
+.brand h1{font-size:16.5px; color:var(--navy); letter-spacing:.2px}
+.latin{font-size:9.5px; letter-spacing:2.4px; color:#a9b4c0; direction:ltr; text-align:right}
+.topmeta{display:flex; align-items:center; gap:8px}
+
+.pill{display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap}
+.pill.gold{background:#fdf6e3; color:#9b7a11}
+.pill.green{background:#eef7f2; color:#2f7f61}
+.pill.blue{background:var(--blue3); color:#2b6ea8}
+.pill.grey{background:#f3f1ec; color:#8b8b82}
+
+.card{background:var(--card); border-radius:var(--r); box-shadow:var(--shadow); padding:18px 20px}
+
+/* hero */
+.hero{
+  background:linear-gradient(145deg,#0e2138,#17395a); color:#fff; border-radius:22px;
+  padding:22px 24px; display:flex; gap:22px; align-items:center; box-shadow:0 14px 34px rgba(16,35,61,.18)
+}
+.hero .l{flex:1 1 auto; min-width:0}
+.hero .eyebrow{font-size:11.5px; letter-spacing:1px; color:#9fc0d8}
+.hero h2{font-size:23px; margin:6px 0 4px; line-height:1.45}
+.hero p{margin:0 0 14px; font-size:13px; color:#c8d8e5}
+.hero .stats{display:flex; gap:16px; margin-top:10px; font-size:12px; color:#c8d8e5; flex-wrap:wrap}
+.hero .stats b{color:#fff; font-size:14px}
+.hero .r{flex:0 0 auto; text-align:center}
+.hero .ring circle.bg{stroke:rgba(255,255,255,.16)}
+.hero .ring circle.fg{stroke:var(--gold2)}
+.hero .ring text{fill:#fff}
+.lvlbadge{
+  display:inline-flex; align-items:center; gap:8px; background:rgba(227,199,102,.16);
+  border:1px solid rgba(227,199,102,.4); color:#f2dfa3; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600
+}
+.bar{height:8px; background:#f0ebdf; border-radius:99px; overflow:hidden}
+.bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#e3c766,#c9a227)}
+.hero .bar{background:rgba(255,255,255,.14); height:10px; margin:2px 0 8px}
+.hero .bar i{background:linear-gradient(90deg,#f0dda2,#e3c766)}
+
+/* stage map */
+.map{display:flex; gap:8px; margin:16px 0 18px; flex-wrap:wrap}
+.node{
+  flex:1 1 92px; min-width:92px; background:#fff; border-radius:14px; padding:10px 8px; text-align:center;
+  border:1px solid #f1ead9; position:relative
+}
+.node .n{font-size:11px; color:#b3aa96}
+.node .t{font-size:11.5px; font-weight:600; color:#7b8794; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.node .ic{font-size:13px; margin-top:3px; color:#c9c2b1}
+.node.done{background:#f2faf6; border-color:#d5ece1}
+.node.done .t{color:#2f7f61}
+.node.done .ic{color:var(--green)}
+.node.now{background:linear-gradient(160deg,#fdf8e9,#fbf2d8); border-color:#e8d69b; box-shadow:0 6px 16px rgba(201,162,39,.16)}
+.node.now .t{color:#8a6c0e; font-weight:700}
+.node.now .n{color:#b08a1a}
+.node.lock{background:#faf9f6; opacity:.9}
+
+.section-title{display:flex; align-items:center; justify-content:space-between; margin:6px 2px 10px}
+.section-title h3{font-size:16px; color:var(--navy)}
+.section-title .hint{font-size:12px}
+
+/* current stage */
+.now-card{border:1px solid #efe3bf; box-shadow:0 10px 26px rgba(201,162,39,.12)}
+.now-head{display:flex; align-items:flex-start; gap:14px; margin-bottom:6px}
+.stagenum{
+  width:42px; height:42px; border-radius:13px; display:grid; place-items:center; flex:0 0 auto;
+  background:#fdf4dd; color:#9b7a11; font-weight:700; font-size:17px
+}
+.now-head h3{font-size:17.5px; color:var(--navy)}
+.now-head .sub{font-size:12.5px; color:var(--muted)}
+.progress-line{display:flex; align-items:center; gap:10px; margin:12px 0 4px}
+.progress-line .bar{flex:1 1 auto}
+.progress-line .pct{font-size:12.5px; font-weight:700; color:var(--navy); white-space:nowrap}
+
+/* tasks */
+.tasks{display:flex; flex-direction:column; gap:8px; margin-top:14px}
+.task{
+  display:flex; align-items:flex-start; gap:11px; width:100%; text-align:right;
+  background:#fcfaf5; border:1px solid #f4eddf; border-radius:14px; padding:11px 13px;
+  font-size:14px; color:#3f4d5c; transition:.15s; line-height:1.6
+}
+.task:hover{border-color:#e6dcc6; background:#fbf7ee}
+.task .box{
+  width:23px; height:23px; border-radius:8px; border:1.7px solid #dcd3c1; background:#fff;
+  display:grid; place-items:center; flex:0 0 auto; color:transparent; font-size:13px; margin-top:1px
+}
+.task.on{background:#f2faf6; border-color:#d5ece1; color:#2b6350}
+.task.on .box{background:var(--green); border-color:var(--green); color:#fff}
+.task.on .label{text-decoration:line-through; text-decoration-color:#b9d8cc}
+.task:disabled{cursor:not-allowed; opacity:.62}
+.task .label{flex:1 1 auto}
+
+/* stage list */
+.stages{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+.stage{background:#fff; border-radius:16px; box-shadow:0 1px 6px rgba(16,35,61,.05); border:1px solid #f5efe1; overflow:hidden}
+.stage > summary{
+  list-style:none; cursor:pointer; padding:14px 18px; display:flex; align-items:center; gap:13px;
+}
+.stage > summary::-webkit-details-marker{display:none}
+.stage .num{
+  width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:0 0 auto;
+  background:#f6f3ec; color:#9a9384; font-weight:700; font-size:14px
+}
+.stage .ttl{flex:1 1 auto; min-width:0}
+.stage .ttl b{display:block; font-size:14.5px; color:var(--navy)}
+.stage .ttl span{font-size:12px; color:var(--muted)}
+.stage .meta{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.stage.done .num{background:#eef7f2; color:#2f7f61}
+.stage.now{border-color:#efe3bf; box-shadow:0 6px 18px rgba(201,162,39,.12)}
+.stage.now .num{background:#fdf4dd; color:#9b7a11}
+.stage.lock{background:#fbfaf7}
+.stage.lock .ttl b{color:#8b8b82}
+.stage .body{padding:0 18px 16px}
+.stage .locknote{
+  background:#faf7ee; border:1px dashed #e8dcc0; color:#8a7c5c; font-size:12.5px;
+  border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px
+}
+.mini{height:6px; background:#f0ebdf; border-radius:99px; overflow:hidden; width:64px}
+.mini i{display:block; height:100%; background:linear-gradient(90deg,#a9d3bf,#3f9d7a); border-radius:99px}
+
+.ring text{fill:var(--navy); font-weight:700}
+.ring circle{fill:none; stroke-width:5}
+.ring circle.bg{stroke:#eef1f4}
+.ring circle.fg{stroke:var(--navy2); stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%}
+
+.btn{
+  border:1px solid #e7e0d1; background:#fff; color:var(--ink); border-radius:12px;
+  padding:9px 15px; font-size:13px; font-weight:600; transition:.15s
+}
+.btn:hover{background:#fbf7ee}
+.btn-primary{background:linear-gradient(150deg,#1b3a5c,#2b6ea8); border-color:transparent; color:#fff; box-shadow:0 6px 14px rgba(43,110,168,.22)}
+.btn-primary:hover{filter:brightness(1.05); background:linear-gradient(150deg,#1b3a5c,#2b6ea8)}
+.btn-ghost{background:transparent; border-color:transparent; color:var(--muted); font-size:12.5px; padding:6px 10px}
+.btn-ghost:hover{color:var(--rose); background:#fdf1f1}
+
+.inp{
+  flex:1 1 auto; min-width:0; background:#fcfaf5; border:1px solid #eae1cd; border-radius:12px;
+  padding:10px 14px; font-size:14px; color:var(--ink); outline:none
+}
+.inp::placeholder{color:#b3ab98}
+.inp:focus{border-color:#d9c68c; background:#fff; box-shadow:0 0 0 3px rgba(201,162,39,.12)}
+.proj-add{display:flex; gap:9px; align-items:center}
+.proj-list{margin-top:14px; display:flex; flex-direction:column; gap:8px}
+.proj{
+  display:flex; align-items:center; gap:12px; background:#fcfaf5; border:1px solid #f4eddf;
+  border-radius:13px; padding:11px 14px
+}
+.proj .pt{flex:1 1 auto; min-width:0}
+.proj .pt b{display:block; font-size:14px; color:var(--navy); font-weight:600; overflow-wrap:anywhere}
+.proj .pt .hint{font-size:11.5px}
+.proj .del{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px; border:1px solid #f0e2e2; background:#fff;
+  color:#c08a8a; font-size:13px; line-height:1; display:grid; place-items:center
+}
+.proj .del:hover{background:#fdf1f1; color:var(--rose); border-color:#f3d6d6}
+.empty{
+  margin-top:12px; background:#faf7ee; border:1px dashed #e8dcc0; color:#8a7c5c;
+  border-radius:12px; padding:12px 14px; font-size:12.5px
+}
+
+.foot{max-width:1080px; margin:8px auto 40px; padding:0 18px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+.toast{
+  position:fixed; inset-inline:0; bottom:24px; margin:auto; width:max-content; max-width:88vw;
+  background:var(--navy); color:#fff; padding:11px 18px; border-radius:14px; font-size:13.5px;
+  box-shadow:0 10px 30px rgba(16,35,61,.28); opacity:0; transform:translateY(10px);
+  transition:.25s; pointer-events:none; z-index:50; text-align:center
+}
+.toast.on{opacity:1; transform:translateY(0)}
+
+@media (max-width:720px){
+  .hero{flex-direction:column; align-items:stretch; text-align:center; padding:20px 18px}
+  .hero .r{display:flex; justify-content:center}
+  .hero h2{font-size:20px}
+  .topbar{flex-direction:column; align-items:flex-start; gap:10px}
+  .node{flex:1 1 62px; min-width:62px; padding:8px 4px}
+  .node .t{font-size:10.5px}
+  .card{padding:16px}
+  .stage > summary{padding:12px 14px}
+  .stage .body{padding:0 14px 14px}
+}
+
+</style>
+</head>
+<body>
+<div class="notice">كل حاجة بتعلّمي عليها هنا محفوظة على جهازك انتي بس — مفيش سيرفر، مفيش حساب، ومفيش داتا بتطلع من عندك.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>مسار الفايب كودينج</h1>
+      <div class="latin">MY · VIBE PATH</div>
+    </div>
+  </div>
+  <div class="topmeta" id="topmeta"></div>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<footer class="foot">
+  <div id="foot-actions" class="row"></div>
+  <div class="hint">التخزين على المتصفح بس — لو مسحتي بيانات المتصفح التقدم بيروح.</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* مسار الفايب كودينج — كل حاجة محفوظة على الجهاز بس، مفيش أي اتصال بسيرفر. */
+const KEY = 'hanaa.vibe.v1';
+const $ = (s, r = document) => r.querySelector(s);
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = v => String(v).replace(/[0-9]/g, d => AR[+d]);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+const pad2 = n => String(n).padStart(2, '0');
+const keyOf = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmtDate = k => { const [y, m, d] = k.split('-').map(Number); return ar(d) + ' ' + MONTHS[m - 1] + ' ' + ar(y); };
+
+const STAGES = [
+  {
+    id: 's1', short: 'التجهيز', title: 'التجهيز', sub: 'VS Code والإكستنشن والأكونت',
+    tasks: [
+      'نزّلي VS Code وثبّتيه على الجهاز',
+      'ثبّتي الإكستنشن اللي هتكلمي بيه الـ AI (Claude أو Copilot)',
+      'اعملي أكونت وسجّلي دخول',
+      'اعملي فولدر فاضي وسميه اسم مشروعك'
+    ]
+  },
+  {
+    id: 's2', short: 'السياق', title: 'ملف سياق المشروع', sub: 'الملف اللي بيقول للـ AI انتي عايزة ايه',
+    tasks: [
+      'اعملي ملف اسمه CLAUDE.md جوه الفولدر',
+      'اكتبي فيه مشروعك بيعمل ايه في سطرين',
+      'حددي الشكل: الألوان والخط والستايل اللي بتحبيه',
+      'اكتبي القواعد: عربي ولا انجليزي، ومفيش مكتبات زيادة'
+    ]
+  },
+  {
+    id: 's3', short: 'HTML', title: 'أول صفحة HTML و CSS', sub: 'أول حاجة تشوفيها بعينك في المتصفح',
+    tasks: [
+      'اعملي ملف index.html واكتبي فيه عنوان',
+      'ضيفي هيدر وفقرة وشكل مبدئي',
+      'اعملي ملف style.css واربطيه بالصفحة',
+      'غيّري الألوان والخط لحد ما تعجبك'
+    ]
+  },
+  {
+    id: 's4', short: 'JS', title: 'جافاسكريبت والتفاعل', sub: 'الصفحة تبقى بتعمل حاجة لما تدوسي',
+    tasks: [
+      'ضيفي ملف app.js واربطيه بالصفحة',
+      'اعملي زرار يغيّر حاجة في الصفحة',
+      'اعملي عداد أو تشيك بوكس يشتغل',
+      'جربي addEventListener بنفسك'
+    ]
+  },
+  {
+    id: 's5', short: 'التخزين', title: 'تخزين البيانات في localStorage', sub: 'البيانات تفضل موجودة بعد ما تقفلي المتصفح',
+    tasks: [
+      'احفظي قيمة واحدة في localStorage',
+      'اقرأيها تاني لما الصفحة تفتح',
+      'اعملي زرار يمسح البيانات',
+      'اقفلي المتصفح وافتحيه وتأكدي إنها لسه موجودة'
+    ]
+  },
+  {
+    id: 's6', short: 'الملفات', title: 'تقسيم المشروع لملفات', sub: 'المشروع يكبر من غير ما يلخبط',
+    tasks: [
+      'افصلي الـ HTML عن الـ CSS عن الـ JS',
+      'رتبي الفولدرات (css / js / assets)',
+      'شغّلي Live Server من VS Code',
+      'اتأكدي إن كل حاجة لسه شغالة بعد الترتيب'
+    ]
+  },
+  {
+    id: 's7', short: 'Git', title: 'Git والـ commits', sub: 'تحفظي نسخ من شغلك وترجعي لأي واحدة',
+    tasks: [
+      'اعملي git init جوه الفولدر',
+      'اعملي أول commit',
+      'اعملي commit بعد كل خطوة كبيرة',
+      'اربطي الفولدر بحسابك على GitHub'
+    ]
+  },
+  {
+    id: 's8', short: 'APIs', title: 'APIs وبيانات من برّه', sub: 'تجيبي داتا حقيقية وتوديها في الصفحة',
+    tasks: [
+      'جربي fetch على API مجاني',
+      'اطبعي البيانات اللي رجعت في الصفحة',
+      'استخدمي async / await',
+      'ضيفي try / catch عشان الأخطاء'
+    ]
+  },
+  {
+    id: 's9', short: 'الاختبار', title: 'الأخطاء والاختبار', sub: 'تصلّحي بنفسك من غير ما تتخانقي',
+    tasks: [
+      'افتحي الـ Console وشوفي الأخطاء',
+      'صلّحي أول خطأ ظهر',
+      'جربي الصفحة على الموبايل',
+      'خلي حد تاني يجربها ويقولك رأيه'
+    ]
+  },
+  {
+    id: 's10', short: 'النشر', title: 'النشر', sub: 'لينك يفتح عند أي حد',
+    tasks: [
+      'جهزي الملفات للنشر',
+      'انشري على GitHub Pages أو Netlify',
+      'جربي اللينك من موبايل تاني',
+      'اعملي commit أخير وابعتي اللينك لحد'
+    ]
+  }
+];
+
+STAGES.forEach((s, i) => s.tasks.forEach((t, j) => { s.tasks[j] = { id: s.id + 't' + (j + 1), text: t }; }));
+const TOTAL = STAGES.reduce((n, s) => n + s.tasks.length, 0);
+
+const BLANK = () => ({ done: {}, projects: [] });
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return BLANK();
+    const s = JSON.parse(raw);
+    return { done: Object.assign({}, s.done || {}), projects: Array.isArray(s.projects) ? s.projects.filter(p => p && p.title) : [] };
+  } catch (e) { return BLANK(); }
+}
+let S = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('مساحة التخزين اتملّت'); } };
+const isDone = id => !!S.done[id];
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* ---------- حساب الحالة ---------- */
+const stageDone = s => s.tasks.filter(t => isDone(t.id)).length;
+const stageFull = s => stageDone(s) === s.tasks.length;
+const unlocked = i => i === 0 || stageFull(STAGES[i - 1]);
+function state() {
+  const doneTasks = STAGES.reduce((n, s) => n + stageDone(s), 0);
+  const doneStages = STAGES.filter(stageFull).length;
+  let current = STAGES.findIndex((s, i) => unlocked(i) && !stageFull(s));
+  if (current === -1) current = STAGES.length - 1;
+  return {
+    doneTasks, doneStages, current,
+    pct: Math.round((doneTasks / TOTAL) * 100),
+    level: Math.min(10, doneStages + 1),
+    allDone: doneTasks === TOTAL
+  };
+}
+
+const icon = (n, s = 16) => {
+  const p = {
+    lock: '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    dot: '<circle cx="12" cy="12" r="3.2"/>'
+  }[n] || '';
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+};
+const ring = (pct, size = 74) => {
+  const v = clamp(Math.round(pct || 0)), r = (size - 8) / 2, c = 2 * Math.PI * r, off = c - (v / 100) * c;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle class="bg" cx="${size / 2}" cy="${size / 2}" r="${r}"></circle>
+    <circle class="fg" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"></circle>
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${Math.round(size * 0.26)}">${ar(v)}٪</text></svg>`;
+};
+
+/* ---------- أجزاء الصفحة ---------- */
+function hero(st) {
+  const s = STAGES[st.current];
+  const title = st.allDone ? 'خلصتي المسار كله 🎉' : `المرحلة ${ar(st.current + 1)}: ${esc(s.title)}`;
+  const sub = st.allDone
+    ? 'دلوقتي عندك مشروع حقيقي ومنشور — ابدأي مشروع جديد من الأول بسرعة.'
+    : esc(s.sub) + ' — ' + (stageDone(s) === 0 ? 'لسه مبديتيش فيها' : 'فاضل ' + ar(s.tasks.length - stageDone(s)) + ' مهام وتفتح اللي بعدها');
+  return `<section class="hero">
+    <div class="l">
+      <span class="lvlbadge">المستوى ${ar(st.level)} من ١٠</span>
+      <h2>${title}</h2>
+      <p>${sub}</p>
+      <div class="bar"><i style="width:${st.pct}%"></i></div>
+      <div class="stats">
+        <span><b>${ar(st.doneTasks)}</b> من ${ar(TOTAL)} مهمة</span>
+        <span><b>${ar(st.doneStages)}</b> من ١٠ مراحل خلصت</span>
+        <span><b>${ar(st.pct)}٪</b> من المسار</span>
+      </div>
+    </div>
+    <div class="r">${ring(st.pct, 92)}</div>
+  </section>`;
+}
+
+function map(st) {
+  return `<div class="map">${STAGES.map((s, i) => {
+    const full = stageFull(s), open = unlocked(i);
+    const cls = full ? 'done' : (!open ? 'lock' : (i === st.current ? 'now' : ''));
+    const ic = full ? icon('check', 14) : (!open ? icon('lock', 14) : (i === st.current ? icon('dot', 12) : ''));
+    return `<div class="node ${cls}"><div class="n">${ar(i + 1)}</div><div class="t">${esc(s.short)}</div><div class="ic">${ic}</div></div>`;
+  }).join('')}</div>`;
+}
+
+function taskRow(t, open) {
+  const on = isDone(t.id);
+  return `<button class="task ${on ? 'on' : ''}" data-task="${t.id}" ${open ? '' : 'disabled'} aria-pressed="${on}">
+    <span class="box">✓</span><span class="label">${esc(t.text)}</span></button>`;
+}
+
+function nowCard(st) {
+  const s = STAGES[st.current], d = stageDone(s), n = s.tasks.length;
+  return `<div class="card now-card">
+    <div class="now-head">
+      <div class="stagenum">${ar(st.current + 1)}</div>
+      <div style="flex:1 1 auto">
+        <h3>${esc(s.title)}</h3>
+        <div class="sub">${esc(s.sub)}</div>
+      </div>
+      <span class="pill ${d === n ? 'green' : 'gold'}">${ar(d)} من ${ar(n)}</span>
+    </div>
+    <div class="progress-line"><div class="bar"><i style="width:${Math.round((d / n) * 100)}%"></i></div>
+      <span class="pct">${ar(Math.round((d / n) * 100))}٪</span></div>
+    <div class="tasks">${s.tasks.map(t => taskRow(t, true)).join('')}</div>
+  </div>`;
+}
+
+function stageCard(s, i, st) {
+  const d = stageDone(s), n = s.tasks.length, full = d === n, open = unlocked(i);
+  const cls = full ? 'done' : (i === st.current ? 'now' : (!open ? 'lock' : ''));
+  const expanded = openSet.has(s.id);
+  return `<details class="stage ${cls}" data-sid="${s.id}" ${expanded ? 'open' : ''}>
+    <summary>
+      <div class="num">${ar(i + 1)}</div>
+      <div class="ttl"><b>${esc(s.title)}</b><span>${esc(s.sub)}</span></div>
+      <div class="meta">
+        ${full ? '<span class="pill green">خلصت</span>' : (!open ? `<span class="pill grey">${icon('lock', 11)} مقفولة</span>` : `<span class="pill gold">${ar(d)}/${ar(n)}</span>`)}
+      </div>
+    </summary>
+    <div class="body">
+      ${open ? '' : `<div class="locknote">${icon('lock', 13)} المرحلة دي بتفتح لما تخلصي «${esc(STAGES[i - 1].title)}» — بس تقدري تشوفي فيها ايه.</div>`}
+      <div class="tasks" style="margin-top:${open ? '2px' : '10px'}">${s.tasks.map(t => taskRow(t, open)).join('')}</div>
+    </div>
+  </details>`;
+}
+
+function projectsCard() {
+  const ps = S.projects.map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.date === b.p.date ? b.i - a.i : (a.p.date < b.p.date ? 1 : -1)))
+    .map(x => x.p);
+  return `<div class="section-title" style="margin-top:22px"><h3>مشاريعي</h3>
+      <span class="hint">${ps.length ? ar(ps.length) + ' مشاريع مسجّلة' : 'لسه فاضية'}</span></div>
+    <div class="card">
+      <div class="proj-add">
+        <input class="inp" id="pName" type="text" maxlength="70" placeholder="اسم المشروع اللي خلصتيه">
+        <button class="btn btn-primary" data-act="addproject">ضيفي</button>
+      </div>
+      ${ps.length
+        ? `<div class="proj-list">${ps.map(p => `<div class="proj">
+            <div class="pt"><b>${esc(p.title)}</b><span class="hint">اتضاف ${fmtDate(p.date)}</span></div>
+            <button class="del" data-del="${p.id}" aria-label="امسحي ${esc(p.title)}">✕</button></div>`).join('')}</div>`
+        : '<div class="empty">لسه مفيش مشاريع — أول مشروع تخلصيه اكتبي اسمه فوق، وهيفضل في القائمة.</div>'}
+    </div>`;
+}
+
+function render() {
+  const st = state();
+  $('#topmeta').innerHTML = `<span class="pill gold">المستوى ${ar(st.level)}</span>
+    <span class="pill ${st.allDone ? 'green' : 'blue'}">${ar(st.doneTasks)} / ${ar(TOTAL)} مهمة</span>`;
+  $('#app').innerHTML = hero(st) + map(st) +
+    `<div class="section-title"><h3>شغلك دلوقتي</h3><span class="hint">علّمي على المهمة اللي خلصتيها</span></div>` +
+    nowCard(st) +
+    `<div class="section-title" style="margin-top:22px"><h3>باقي المراحل</h3><span class="hint">١٠ مراحل · ${ar(TOTAL)} مهمة</span></div>` +
+    `<div class="stages">${STAGES.map((s, i) => ({ s, i })).filter(x => x.i !== st.current).map(x => stageCard(x.s, x.i, st)).join('')}</div>` +
+    projectsCard();
+  renderFoot();
+}
+
+let resetArmed = false;
+const openSet = new Set();
+function renderFoot() {
+  $('#foot-actions').innerHTML = `<button class="btn-ghost btn" id="reset">${resetArmed ? 'متأكدة؟ دوسي تاني' : 'مسح كل التقدم'}</button>`;
+}
+
+function addProject() {
+  const el = $('#pName'), v = ((el && el.value) || '').trim();
+  if (!v) { toast('اكتبي اسم المشروع الأول'); if (el) el.focus(); return; }
+  S.projects.push({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: v, date: keyOf() });
+  save(); render();
+  const n = $('#pName'); if (n) n.focus();
+  toast('اتضاف في مشاريعك ✓');
+}
+
+function toggleTask(id) {
+  const before = state();
+  const stageOf = STAGES.find(s => s.tasks.some(t => t.id === id));
+  if (isDone(id)) delete S.done[id]; else S.done[id] = true;
+  save();
+  const after = state();
+  render();
+  if (!isDone(id)) {
+    if (stageFull(stageOf)) {
+      const idx = STAGES.indexOf(stageOf);
+      toast(idx === STAGES.length - 1 ? 'خلصتي المسار كله! 🎉' : `خلصتي المرحلة ${ar(idx + 1)} — المرحلة ${ar(idx + 2)} اتفتحت 🎉`);
+    } else if (after.pct > before.pct && after.pct === 100) {
+      toast('١٠٠٪ خلصتي كل حاجة 🎉');
+    }
+  }
+}
+
+document.addEventListener('toggle', e => {
+  const d = e.target.closest && e.target.closest('details.stage');
+  if (!d) return;
+  if (d.open) openSet.add(d.dataset.sid); else openSet.delete(d.dataset.sid);
+}, true);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target && e.target.id === 'pName') { e.preventDefault(); addProject(); }
+});
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-task]');
+  if (t) { if (!t.disabled) toggleTask(t.dataset.task); return; }
+  if (e.target.closest('[data-act="addproject"]')) { addProject(); return; }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    S.projects = S.projects.filter(p => p.id !== del.dataset.del);
+    save(); render(); toast('اتشال من القائمة'); return;
+  }
+  if (e.target.closest('#reset')) {
+    if (!resetArmed) { resetArmed = true; renderFoot(); setTimeout(() => { if (resetArmed) { resetArmed = false; renderFoot(); } }, 4000); return; }
+    resetArmed = false; S = BLANK(); save(); render(); toast('اتمسح — بداية جديدة');
+  }
+});
+
+render();
+
+
+/* تسجيل السيرفس وركر: بعد أول فتحة الصفحة بتشتغل من غير نت */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+</script>
+</body>
+</html>
