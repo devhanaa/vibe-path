@@ -571,9 +571,9 @@ render();
 
 /* تسجيل السيرفس وركر: بعد أول فتحة الصفحة بتشتغل من غير نت */
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  });
+  const regSW = () => { navigator.serviceWorker.register('sw.js').catch(() => {}); };
+  if (document.readyState === 'complete') regSW();
+  else window.addEventListener('load', regSW);
 }
 
 </script>
